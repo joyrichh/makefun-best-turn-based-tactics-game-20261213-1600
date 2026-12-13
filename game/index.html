@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline Wardens — turn-based tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand"><span id="brand-mark">◆</span> EMBERLINE WARDENS</div>
+  <div id="map-title">Map 1 · Ember Ford</div>
+  <div id="round-label">Round 1</div>
+</header>
+<nav id="turn-ribbon" aria-label="Turn order"></nav>
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="board" width="816" height="612" aria-label="Tactics grid"></canvas>
+    <div id="phase-banner" class="hidden"></div>
+    <div id="title-overlay">
+      <h1>EMBERLINE<br>WARDENS</h1>
+      <p class="tagline">Terrain is the weapon. Read the forecast.<br>Shove the ash-born into the fire they lit.</p>
+      <button id="start-btn" type="button">▶ &nbsp;Begin the campaign</button>
+      <p class="controls">Mouse: select tile / target &nbsp;·&nbsp; Arrows/WASD: cursor &nbsp;·&nbsp; Enter: confirm<br>
+      1 Attack &nbsp; 2 Shove &nbsp; 3 Heal &nbsp; Space Wait &nbsp; U Undo move &nbsp; Esc Cancel &nbsp; M Mute</p>
+      <p class="campaign">3 maps · 5 wardens · the fallen do not return</p>
+    </div>
+  </section>
+  <aside id="sidebar">
+    <div id="objective"></div>
+    <div id="active-card"></div>
+    <div id="forecast-panel"></div>
+    <div id="action-bar">
+      <button id="btn-attack" type="button">⚔ Attack <kbd>1</kbd></button>
+      <button id="btn-shove" type="button">➤ Shove <kbd>2</kbd></button>
+      <button id="btn-heal" type="button">✚ Heal <kbd>3</kbd></button>
+      <button id="btn-wait" type="button">◷ Wait <kbd>Space</kbd></button>
+      <button id="btn-undo" type="button">↩ Undo <kbd>U</kbd></button>
+      <button id="btn-confirm" type="button" class="primary hidden">✔ Confirm</button>
+      <button id="btn-cancel" type="button" class="hidden">✖ Cancel</button>
+    </div>
+    <div id="roster"></div>
+    <div id="legend"></div>
+    <div id="battle-log"></div>
+  </aside>
+</main>
+<footer id="hintbar">Blue tiles = movement range · Red tiles = attack range · Hover an enemy for its damage forecast · Hills, forests and flanking change the numbers</footer>
+<script type="module" src="src/main-game.js"></script>
+</body>
+</html>
